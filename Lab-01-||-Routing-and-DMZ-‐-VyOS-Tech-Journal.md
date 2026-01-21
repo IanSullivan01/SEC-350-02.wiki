@@ -21,8 +21,13 @@ The WAN is 10.0.17.131/24, DMZ is 172.16.50.2/29, and LAN is 172.16.150.2/24.
 . set protocols static route 0.0.0.0/0 next-hop 10.0.17.2<br>
 . set system name-server 10.0.17.2<br>
 
-### Configuring fw01 for NAT and Forwarding
+### Configuring fw01 for NAT and DNS Forwarding
 . set nat source rule 10 description "NAT FROM DMZ to WAN"<br>
 . set nat source rule 10 outbound-interface name eth0<br>
 . set nat source rule 10 source address 172.16.50.0/29<br>
 . set nat source rule 10 translation address masquerade<br>
+
+### Configuring fw01 for DNS forwarding
+. set service dns forwarding listen-address 172.16.50.2<br>
+. set service dns forwarding allow-from 172.16.50.0/29<br>
+. set service dns forwarding system
