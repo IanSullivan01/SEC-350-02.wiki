@@ -11,7 +11,7 @@ First, I went into the hardware settings for fw01 and added 2 new network device
 . show interfaces<br>
 
 Next, I set descriptions on each interface with:<br>
-set interfaces ethernet eth0 description *description*<br>
+set interfaces ethernet eth0 description (description)<br>
 I named them SEC-350-02-WAN, IAN-DMZ, and IAN-LAN.<br>
 
 You can set IP addresses with the command: set interfaces ethernet ethX address IPADDRESS/MASK<br>
