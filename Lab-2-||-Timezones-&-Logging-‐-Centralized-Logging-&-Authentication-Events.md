@@ -36,4 +36,26 @@ EOF<br>
 chmod +x /home/ian/.chrome-remote-desktop-session<br>
 sudo apt install -y xfce4 xfce4-goodies dbus-x11<br>
 systemctl --user daemon-reexec<br>
-sudo systemctl restart chrome-remote-desktop@ian
+sudo systemctl restart chrome-remote-desktop@ian<br>
+
+### Centralized logging on log01
+sudo mkdir -p /var/log/remote<br>
+sudo mkdir -p /var/log/remote/{rw01,web01}<br>
+sudo chown -R root:root /var/log/remote<br>
+sudo chmod -R 750 /var/log/remote<br>
+<br>
+Then in sudo vi /etc/rsyslog.d/10-remote.conf, paste this:<br>
+module(load="imudp")<br>
+input(type="imudp" port="514")<br>
+<br>
+module(load="imtcp")<br>
+input(type="imtcp" port="514")<br>
+<br>
+template(name="RemoteLogs" type="string"<br>
+         string="/var/log/remote/%HOSTNAME%/%PROGRAMNAME%.log")<br>
+<br>
+*.* ?RemoteLogs<br>
+& stop<br>
+<br>
+sudo systemctl restart rsyslog<br>
+sudo systemctl status rsyslog<br>
