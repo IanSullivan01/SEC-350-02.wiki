@@ -59,3 +59,13 @@ template(name="RemoteLogs" type="string"<br>
 <br>
 sudo systemctl restart rsyslog<br>
 sudo systemctl status rsyslog<br>
+. After checking the status, it failed. It was because I wasn't supposed to repeat the imudp and imtcp in the code. After taking those back out it worked.<br>
+
+### Setting it up on rw01
+. nevermind. After an hour of troubleshooting, I had to do this on fw01:<br>
+configure<br>
+set system sysctl parameter net.ipv4.ip_forward value '1'<br>
+commit<br>
+save<br>
+. I also had to add a route to rw01 under the network ipv4 settings. It was:<br>
+172.16.50.0 255.255.255.248 172.16.150.2<br>
