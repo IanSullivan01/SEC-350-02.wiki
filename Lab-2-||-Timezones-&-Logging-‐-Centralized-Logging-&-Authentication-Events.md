@@ -15,3 +15,25 @@ To test, go to mgmt "ping -c3 1.1.1.1". If it works, it worked.<br>
 To update DNS forwarding, enter these in config:<br>
 set service dns forwarding listen-address 172.16.150.2<br>
 set service dns forwarding allow-from 172.16.150.0/24<br>
+
+### Setting up chrome + remote desktop
+Commands:<br>
+wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb<br>
+sudo apt install -y ./google-chrome-stable_current_amd64.deb<br>
+wget https://dl.google.com/linux/direct/chrome-remote-desktop_current_amd64.deb<br>
+sudo apt install -y ./chrome-remote-desktop_current_amd64.deb<br>
+<br>
+sudo systemctl enable chrome-remote-desktop<br>
+sudo systemctl start chrome-remote-desktop<br>
+systemctl status chrome-remote-desktop<br>
+<br>
+### 3 hours of troubleshooting
+. 3 hours later of chrome-remote-desktop not working, it was solved by doing these commands (and others I long forgot)<br>
+cat > /home/ian/.chrome-remote-desktop-session << 'EOF'<br>
+exec dbus-launch --exit-with-session startxfce4<br>
+EOF<br>
+<br>
+chmod +x /home/ian/.chrome-remote-desktop-session<br>
+sudo apt install -y xfce4 xfce4-goodies dbus-x11<br>
+systemctl --user daemon-reexec<br>
+sudo systemctl restart chrome-remote-desktop@ian
