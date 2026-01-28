@@ -14,3 +14,5 @@ Comment out: #$ActionFileDefaultTemplate RSYSLOG_TraditionalFileFormat<br>
 ### Difference in systems
 . Rw01 is /var/log/syslog, but web01 and log01 are /var/log/messages.<br>
 . The starting vi .conf stays the same<br>
+. The line to comment out on web01 and log01 is:<br>
+module(load="builtin:omfile" Template="RSYSLOG_TraditionalFileFormat")<br>
