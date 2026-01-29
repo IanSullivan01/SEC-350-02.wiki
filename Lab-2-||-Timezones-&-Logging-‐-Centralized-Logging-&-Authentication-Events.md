@@ -69,3 +69,5 @@ commit<br>
 save<br>
 . I also had to add a route to rw01 under the network ipv4 settings. It was:<br>
 172.16.50.0 255.255.255.248 172.16.150.2<br>
+
+### Went down a rabbit hole of troubleshooting for 6 hours because rw01 was not sending logs to log01 dispite it being able to ping.
