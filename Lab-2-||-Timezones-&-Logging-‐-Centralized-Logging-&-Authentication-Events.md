@@ -43,9 +43,6 @@ sudo mkdir -p /var/log/remote<br>
 sudo mkdir -p /var/log/remote/{rw01,web01}<br>
 sudo chown -R root:root /var/log/remote<br>
 sudo chmod -R 750 /var/log/remote<br>
-<br>
-curl https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf<br>
-after that, comment out the udp tcp in sudo vi /etc/rsyslog.conf<br>
 
 Then in sudo vi /etc/rsyslog.d/10-remote.conf, paste this:<br>
 module(load="imudp")<br>
@@ -64,15 +61,16 @@ sudo systemctl restart rsyslog<br>
 sudo systemctl status rsyslog<br>
 . After checking the status, it failed. It was because I wasn't supposed to repeat the imudp and imtcp in the code. After taking those back out it worked.<br>
 
-### Setting it up on rw01
-. nevermind. After an hour of troubleshooting, I had to do this on fw01:<br>
-configure<br>
-set system sysctl parameter net.ipv4.ip_forward value '1'<br>
-commit<br>
-save<br>
-. I also had to add a route to rw01 under the network ipv4 settings. It was:<br>
-172.16.50.0 255.255.255.248 172.16.150.2<br>
-
 ### Rollback for all VMs
 Went down a rabbit hole of troubleshooting for 6 hours because rw01 was not sending logs to log01 dispite it being able to ping.<br>
 . I started going through the entire lab again from the start.<br>
+<br>
+Once I hit back where I made my original mistake, I worked out the solution with this:<br>
+<br>
+curl https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf -o /etc/rsyslog.d/03-sec350.conf<br>
+after that, comment out the udp tcp in sudo vi /etc/rsyslog.conf<br>
+On web do: logger -t testingweb01<br>
+Back on log: ls -lR --color /var/log/remote-syslog/<br>
+This is where you look for the web01-ian and note the ending at the bottom like "2026.02.04.test.log"<br>
+Then: sudo cat /var/log/remote-syslog/web01-ian/2026.02.04.test.log<br>
+You should see the log proof at the bottom "testingweb01"<br>
