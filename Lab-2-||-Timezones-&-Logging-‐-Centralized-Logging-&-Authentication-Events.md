@@ -45,6 +45,7 @@ sudo chown -R root:root /var/log/remote<br>
 sudo chmod -R 750 /var/log/remote<br>
 <br>
 curl https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf<br>
+after that, comment out the udp tcp in sudo vi /etc/rsyslog.conf<br>
 
 Then in sudo vi /etc/rsyslog.d/10-remote.conf, paste this:<br>
 module(load="imudp")<br>
