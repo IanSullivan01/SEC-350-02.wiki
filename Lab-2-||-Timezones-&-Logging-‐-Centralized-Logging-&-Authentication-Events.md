@@ -44,6 +44,8 @@ sudo mkdir -p /var/log/remote/{rw01,web01}<br>
 sudo chown -R root:root /var/log/remote<br>
 sudo chmod -R 750 /var/log/remote<br>
 <br>
+curl https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf<br>
+
 Then in sudo vi /etc/rsyslog.d/10-remote.conf, paste this:<br>
 module(load="imudp")<br>
 input(type="imudp" port="514")<br>
