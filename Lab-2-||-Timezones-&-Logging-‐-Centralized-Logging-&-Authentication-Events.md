@@ -67,3 +67,15 @@ sudo -i<br>
 cd /var/log/remote-syslog/web01-ian/<br>
 ls<br>
 cat 2026.02.07.sshd.log<br>
+
+### Logging Authorization Events
+The next step is to adjust vyos config to send auth messages from fw01 to log01.<br>
+This is first done by doing:<br>
+conf<br>
+set system syslog remote 172.16.50.5 facility authpriv level info<br>
+commit + save<br>
+Exit until login --> fail a login --> login.<br>
+Then over on log01 I first did sudo -i and installed tree with sudo dnf install -y tree.<br>
+Next I cd'd to /var/log/remote-syslog.<br>
+Then ran tree to find the file name, and then grepped the file for "failure" with:<br>
+sudo cat fw1-ian/2026.02.07.login.log | grep failure.
