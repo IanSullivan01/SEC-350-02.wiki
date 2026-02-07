@@ -61,3 +61,9 @@ When I tried to ssh from rw01 to web01 I noticed that there was no connection be
 This was because I didn't set routing previously on rw01. I did this by adding these routes:<br>
 172.16.50.0 24 10.0.17.131 0<br>
 172.16.150.0 24 10.0.17.131 0<br>
+<br>
+I then followed the lab and ssh'd from rw01 to web01, but intentionally failed 3 passwords. From there, I ssh'd from mgmt01 to log01 and checked the logs with:<br>
+sudo -i<br>
+cd /var/log/remote-syslog/web01-ian/<br>
+ls<br>
+cat 2026.02.07.sshd.log<br>
