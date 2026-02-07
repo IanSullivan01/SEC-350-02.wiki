@@ -51,3 +51,13 @@ Back on log: ls -lR --color /var/log/remote-syslog/<br>
 This is where you look for the web01-ian and note the ending at the bottom like "2026.02.04.test.log"<br>
 Then: sudo cat /var/log/remote-syslog/web01-ian/2026.02.04.test.log<br>
 You should see the log proof at the bottom "testingweb01"<br>
+
+### Logging authorization events
+On web01, in /etc/rsyslog.d/sec350.conf, write:<br>
+authpriv.* @172.16.50.5<br>
+sudo systemctl restart + status rsyslog. Should now see active & running no errors.<br>
+<br>
+When I tried to ssh from rw01 to web01 I noticed that there was no connection between the two yet.<br>
+This was because I didn't set routing previously on rw01. I did this by adding these routes:<br>
+172.16.50.0 24 10.0.17.131 0<br>
+172.16.150.0 24 10.0.17.131 0<br>
