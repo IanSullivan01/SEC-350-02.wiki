@@ -79,3 +79,7 @@ Then over on log01 I first did sudo -i and installed tree with sudo dnf install 
 Next I cd'd to /var/log/remote-syslog.<br>
 Then ran tree to find the file name, and then grepped the file for "failure" with:<br>
 sudo cat fw1-ian/2026.02.07.login.log | grep failure.
+
+### Reflection
+Overall, this lab had a lot to it. I spent a massive amount of time on it, but learned an incredible amount during it. I learned all about routing, chrome remote desktop, configurations, and logging.<br>
+I also learned an important lession that I should trust myself and the assignment a little more where I need to put in the effort to actually learn what I am doing so I could replicate and, more importantly, understand what I am doing.
