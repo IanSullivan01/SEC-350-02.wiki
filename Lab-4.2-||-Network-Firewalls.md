@@ -13,3 +13,10 @@ set firewall ipv4 name DMZ-to-WAN default-log<br>
 set firewall zone WAN from DMZ firewall name DMZ-to-WAN <br>
 set firewall zone DMZ from WAN firewall name WAN-to-DMZ <br>
 commit save<br>
+<br>
+To monitor the logs, the command is tail -f /var/log/messages | grep WAN<br>
+Adding rule 10:<br>
+set firewall ipv4 name WAN-to-DMZ rule 10 action accept<br>
+set firewall ipv4 name WAN-to-DMZ rule 10 protocol tcp<br>
+set firewall ipv4 name WAN-to-DMZ rule 10 destination address 172.16.50.3<br>
+set firewall ipv4 name WAN-to-DMZ rule 10 destination port 80<br>
