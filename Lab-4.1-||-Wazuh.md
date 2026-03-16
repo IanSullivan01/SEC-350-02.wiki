@@ -20,4 +20,5 @@ Install chkconfig on web01 with sudo yum install chkconfig -y<br>
 Then run the wazuh provided commands on web01<br>
 Use the systemctl commands provided by Wazuh to Start the Wazuh agent on web01<br>
 <img width="856" height="57" alt="image" src="https://github.com/user-attachments/assets/cf7d2757-254b-496c-ba7a-172bdca5dad3" />
+<img width="262" height="81" alt="image" src="https://github.com/user-attachments/assets/f3419d0f-a7c4-4fe9-a980-98eb302ce1ec" />
 
