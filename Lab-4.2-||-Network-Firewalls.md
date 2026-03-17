@@ -36,22 +36,26 @@ commit save<br>
 Listening for wazuh traffic on fw01:<br>
 cat /var/log/messages.1 | grep 1514 | head -1<br>
 cat /var/log/messages.1 | grep 1515 | head -1<br>
+<br>
 Allowing wazuh traffic:<br>
 set firewall ipv4 name DMZ-to-LAN rule 10 action accept<br>
 set firewall ipv4 name DMZ-to-LAN rule 10 protocol tcp<br>
 set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1514<br>
 set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1515<br>
 commit save<br>
+<br>
 Allow return traffic:<br>
 set firewall ipv4 name LAN-to-DMZ rule 1 action accept<br>
 set firewall ipv4 name LAN-to-DMZ rule 1 state established<br>
 commit save<br>
+<br>
 Creating LAN-to-WAN firewall:<br>
 set firewall ipv4 name LAN-to-WAN default-action drop<br>
 set firewall ipv4 name LAN-to-WAN default-log<br>
 set firewall ipv4 name LAN-to-WAN rule 1 action accept<br>
 set firewall zone WAN from LAN firewall name LAN-to-WAN<br>
 commit save<br>
+<br>
 Creating WAN-to-LAN firewall:<br>
 set firewall ipv4 name WAN-to-LAN default-action drop
 set firewall ipv4 name WAN-to-LAN default-log
@@ -59,17 +63,20 @@ set firewall ipv4 name WAN-to-LAN rule 1 action accept
 set firewall ipv4 name WAN-to-LAN rule 1 state established
 set firewall zone LAN from WAN firewall name WAN-to-LAN
 commit save<br>
+<br>
 Allowing HTTP to web01:<br>
 set firewall ipv4 name LAN-to-DMZ rule 10 action accept<br>
 set firewall ipv4 name LAN-to-DMZ rule 10 protocol tcp<br>
 set firewall ipv4 name LAN-to-DMZ rule 10 destination address 172.16.50.3<br>
 set firewall ipv4 name LAN-to-DMZ rule 10 destination port 80<br>
+<br>
 Allowing SSH from mgmt01:<br>
 set firewall ipv4 name LAN-to-DMZ rule 20 action accept<br>
 set firewall ipv4 name LAN-to-DMZ rule 20 protocol tcp<br>
 set firewall ipv4 name LAN-to-DMZ rule 20 source address 172.16.150.10<br>
 set firewall ipv4 name LAN-to-DMZ rule 20 destination port 22<br>
 commit save<br>
+<br>
 Adding these rules for a fix:<br>
 set firewall ipv4 name DMZ-to-LAN rule 1 action accept<br>
 set firewall ipv4 name DMZ-to-LAN rule 1 state established<br>
