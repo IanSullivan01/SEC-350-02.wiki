@@ -5,7 +5,7 @@ sudo bash ./wazuh-install.sh -a -i<br>
 https://172.16.200.10 on mgmt01<br>
 After it finished, it gave a username and pass:<br>
 admin<br>
-D+TTt6?LKe?CVj0t.C?h4EmNpdDt.tiZ<br>
+D+TTt6?Lke?CVj0t.C?h4EmNpdDt.tiZ<br>
 Was able to access it and see the dashboard.<br>
 
 ### Setup
