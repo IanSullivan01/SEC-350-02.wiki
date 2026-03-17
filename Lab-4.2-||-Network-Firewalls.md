@@ -80,3 +80,13 @@ commit save<br>
 Adding these rules for a fix:<br>
 set firewall ipv4 name DMZ-to-LAN rule 1 action accept<br>
 set firewall ipv4 name DMZ-to-LAN rule 1 state established<br>
+<br>
+<br>
+Had a troubleshooting issue that after changing fw01 configs, web01 wouldnt connect to wazuh. The fix was making a rule 11 for 1515:<br>
+set firewall ipv4 name DMZ-to-LAN rule 10 action accept<br>
+set firewall ipv4 name DMZ-to-LAN rule 10 protocol tcp<br>
+set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1514<br>
+<br>
+set firewall ipv4 name DMZ-to-LAN rule 11 action accept<br>
+set firewall ipv4 name DMZ-to-LAN rule 11 protocol tcp<br>
+set firewall ipv4 name DMZ-to-LAN rule 11 destination port 1515<br>
