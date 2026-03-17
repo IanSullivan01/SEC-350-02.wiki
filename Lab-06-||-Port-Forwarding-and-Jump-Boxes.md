@@ -46,4 +46,19 @@ set firewall ipv4 name WAN-to-DMZ rule 20 destination address 172.16.50.4<br>
 set firewall ipv4 name WAN-to-DMZ rule 20 destination port 22<br>
 set firewall ipv4 name WAN-to-DMZ rule 20 protocol tcp<br>
 And then it worked.<br>
-
+### Wazuh agent on Jump
+on mgmt:<br>
+wget https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.7.3-1_amd64.deb<br>
+scp wazuh-agent_*.deb champuser@172.16.50.4:/home/champuser/<br>
+on jump:<br>
+sudo dpkg -i /home/champuser/wazuh-agent_*.deb<br>
+configure ossec:<br>
+sudo vi /var/ossec/etc/ossec.conf<br>
+Find MANAGER_IP and change it to the 172.16.200.10<br>
+Register with wazuh:<br>
+sudo /var/ossec/bin/agent-auth -m 172.16.200.10<br>
+sudo systemctl start wazuh-agent<br>
+sudo systemctl enable wazuh-agent<br>
+<br>
+### Reflection:
+This was an interesting lab. I learned a lot about how port forwarding is implemented and how useful it is. The jump box was also interesting, making things more interconnected. I really only struggled when it came to the "figure out how to create a passwordless user and how to copy over the public keypair". My solution was brute force typing all the characters out and changing some firewall configs. Very grateful I didn't mess up a character.
