@@ -90,3 +90,38 @@ set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1514<br>
 set firewall ipv4 name DMZ-to-LAN rule 11 action accept<br>
 set firewall ipv4 name DMZ-to-LAN rule 11 protocol tcp<br>
 set firewall ipv4 name DMZ-to-LAN rule 11 destination port 1515<br>
+<br>
+Configuring on fw-mgmt<br>
+set firewall zone LAN<br>
+set firewall zone MGMT<br>
+set firewall zone LAN member interface eth1<br>
+set firewall zone MGMT member interface eth0<br>
+set firewall ipv4 name LAN-to-MGMT default-action drop<br>
+set firewall ipv4 name LAN-to-MGMT default-log<br>
+Wazuh:<br>
+set firewall ipv4 name LAN-to-MGMT rule 10 action accept<br>
+set firewall ipv4 name LAN-to-MGMT rule 10 protocol tcp<br>
+set firewall ipv4 name LAN-to-MGMT rule 10 destination port 1514<br>
+set firewall ipv4 name LAN-to-MGMT rule 11 action accept<br>
+set firewall ipv4 name LAN-to-MGMT rule 11 protocol tcp<br>
+set firewall ipv4 name LAN-to-MGMT rule 11 destination port 1515<br>
+Https:<br>
+set firewall ipv4 name LAN-to-MGMT rule 20 action accept<br>
+set firewall ipv4 name LAN-to-MGMT rule 20 protocol tcp<br>
+set firewall ipv4 name LAN-to-MGMT rule 20 source address 172.16.150.10<br>
+set firewall ipv4 name LAN-to-MGMT rule 20 destination port 443<br>
+SSH:<br>
+set firewall ipv4 name LAN-to-MGMT rule 30 action accept<br>
+set firewall ipv4 name LAN-to-MGMT rule 30 protocol tcp<br>
+set firewall ipv4 name LAN-to-MGMT rule 30 source address 172.16.150.10<br>
+set firewall ipv4 name LAN-to-MGMT rule 30 destination port 22<br>
+set firewall ipv4 name LAN-to-MGMT rule 1 action accept<br>
+set firewall ipv4 name LAN-to-MGMT rule 1 state established<br>
+set firewall ipv4 name MGMT-to-LAN default-action drop<br>
+set firewall ipv4 name MGMT-to-LAN default-log<br>
+set firewall ipv4 name MGMT-to-LAN rule 10 action accept<br>
+set firewall ipv4 name MGMT-to-LAN rule 1 action accept<br>
+set firewall ipv4 name MGMT-to-LAN rule 1 state established<br>
+set firewall zone MGMT from LAN firewall name LAN-to-MGMT<br>
+set firewall zone LAN from MGMT firewall name MGMT-to-LAN<br>
+commit save<br>
