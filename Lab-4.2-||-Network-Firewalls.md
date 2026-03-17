@@ -91,7 +91,7 @@ set firewall ipv4 name DMZ-to-LAN rule 11 action accept<br>
 set firewall ipv4 name DMZ-to-LAN rule 11 protocol tcp<br>
 set firewall ipv4 name DMZ-to-LAN rule 11 destination port 1515<br>
 <br>
-Configuring on fw-mgmt<br>
+### Configuring on fw-mgmt<br>
 set firewall zone LAN<br>
 set firewall zone MGMT<br>
 set firewall zone LAN member interface eth1<br>
@@ -125,3 +125,5 @@ set firewall ipv4 name MGMT-to-LAN rule 1 state established<br>
 set firewall zone MGMT from LAN firewall name LAN-to-MGMT<br>
 set firewall zone LAN from MGMT firewall name MGMT-to-LAN<br>
 commit save<br>
+### Reflection
+After this lab, I was able to fully understand firewall zones and rules. How to troubleshoot connectivity, how different zones connect to each other, how pings don't work, but other connections do. There was certainly a lot learned throughout this lab, which includes further effort into learning how wazuh works and maintains connectivity. How to interpret and find events on a wazuh server.
