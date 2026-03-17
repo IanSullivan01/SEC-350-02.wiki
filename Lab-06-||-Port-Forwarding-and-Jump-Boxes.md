@@ -11,5 +11,5 @@ set nat destination rule 10 translation port 80<br>
 commit save<br>
 
 ### ### Jump box
-In /etc/netplan/50-cloud-init.yaml:
+In /etc/netplan/50-cloud-init.yaml:<br>
 <img width="298" height="181" alt="image" src="https://github.com/user-attachments/assets/49de4101-7d3a-4fa4-8784-864628c60e8e" />
