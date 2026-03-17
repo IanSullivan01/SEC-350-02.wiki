@@ -51,7 +51,7 @@ on mgmt:<br>
 wget https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.7.3-1_amd64.deb<br>
 scp wazuh-agent_*.deb champuser@172.16.50.4:/home/champuser/<br>
 on jump:<br>
-sudo dpkg -i /home/champuser/wazuh-agent_*.deb<br>
+sudo dpkg -i /home/champuser/wazuh-agent_(star).deb<br>
 configure ossec:<br>
 sudo vi /var/ossec/etc/ossec.conf<br>
 Find MANAGER_IP and change it to the 172.16.200.10<br>
