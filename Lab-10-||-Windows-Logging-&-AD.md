@@ -35,5 +35,5 @@ New-Item -ItemType Directory -Path C:\share<br>
 Copy-Item "C:\Users\ian-adm\Downloads\wazuh-agent*.msi" C:\share<br>
 net share share=C:\share /grant:everyone,FULL<br>
 And just like that, I was able to access that file by looking up:<br>
-\\172.16.150.100\share<br>
+\\\172.16.150.100\share<br>
 in file explorer of mgmt02<br>
