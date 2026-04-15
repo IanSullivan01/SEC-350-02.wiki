@@ -37,3 +37,4 @@ net share share=C:\share /grant:everyone,FULL<br>
 And just like that, I was able to access that file by looking up:<br>
 \\\172.16.150.100\share<br>
 in file explorer of mgmt02<br>
+Then in powershell run: msiexec /i C:\Users\ianadmin\Desktop\wazuh-agent-4.7.5-1.msi WAZUH_MANAGER='172.16.200.10' WAZUH_AGENT_NAME='mgmt02-ian'<br>
