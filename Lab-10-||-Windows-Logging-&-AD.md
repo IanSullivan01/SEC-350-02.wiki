@@ -41,3 +41,4 @@ Then in powershell run: msiexec /i C:\Users\ianadmin\Desktop\wazuh-agent-4.7.5-1
 Start-Service WazuhSvc<br>
 & "C:\Program Files (x86)\ossec-agent\agent-auth.exe" -m 172.16.200.10<br>
 I actually didnt need this but its good to know if we didnt do the WAZUH_MANAGER thing. ^ <br>
+Both were connected after this.<br>
