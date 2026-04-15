@@ -3,9 +3,9 @@ Install-WindowsFeature AD-Domain-Services -IncludeManagementTools<br>
 Import-Module ADDSDeployment<br>
 once done, run:<br>
 <br>
-Install-ADDSForest `<br>
--DomainName "ian.local" `<br>
--InstallDNS `<br>
+Install-ADDSForest *backtick*<br>
+-DomainName "ian.local" *backtick*<br>
+-InstallDNS *backtick*<br>
 -Force<br>
 <br>
 It will then restart the machine. If it doesn't, do it manually.<br>
