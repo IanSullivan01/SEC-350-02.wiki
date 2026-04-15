@@ -26,3 +26,14 @@ Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 172.16.20
 Add-Computer -DomainName "ian.local" -Credential "ian.local\Administrator" -Restart<br>
 It will then ask for the password and then join domain + reboot.<br>
 Once back at login, click other user, then login as "ian.local\ian-adm"
+
+### Wazuh setup
+Wazuh setup was easy for wks. super straightforward. However, for mgmt02 it was a little different.<br>
+On wks in google search: https://packages.wazuh.com/4.x/windows/wazuh-agent-4.7.5-1.msi<br>
+for the newest version. It will download. Then in powershell run:<br>
+New-Item -ItemType Directory -Path C:\share<br>
+Copy-Item "C:\Users\ian-adm\Downloads\wazuh-agent*.msi" C:\share<br>
+net share share=C:\share /grant:everyone,FULL<br>
+And just like that, I was able to access that file by looking up:<br>
+\\172.16.150.100\share<br>
+in file explorer of mgmt02<br>
